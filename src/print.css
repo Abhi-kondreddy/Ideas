@@ -1,0 +1,50 @@
+/* Print roots are hidden by default; only shown during an explicit export. */
+#trip-print-root,
+#reflect-print-root,
+#shoot-print-root,
+#production-print-root {
+  display: none;
+}
+
+@media print {
+  /* Only hide the app when an in-app export is running (body.printing). A plain
+     browser Cmd+P without these classes prints the current page normally
+     instead of a blank document. */
+  body.printing #root {
+    display: none !important;
+  }
+
+  body.printing-trip #trip-print-root,
+  body.printing-reflections #reflect-print-root,
+  body.printing-shoot #shoot-print-root,
+  body.printing-production #production-print-root,
+  body.printing-callsheet #production-print-root {
+    display: block !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Dossier vs single-day call sheet: show only the requested part. */
+  body.printing-production #production-print-root .prod-callsheet {
+    display: none !important;
+  }
+  body.printing-callsheet #production-print-root .prod-dossier {
+    display: none !important;
+  }
+
+  /* Keep cards, days, and stat rows from splitting across pages. */
+  #trip-print-root [style*="break-inside"],
+  #reflect-print-root [style*="break-inside"],
+  #shoot-print-root [style*="break-inside"],
+  #production-print-root [style*="break-inside"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
